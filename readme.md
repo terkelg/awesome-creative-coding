@@ -550,6 +550,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [Link collection of ray marching on the GPU](https://hanecci.hatenadiary.org/entry/20131005/p1) - Curated list from 2013.
 - [3D Machine Learning](https://github.com/timzhang642/3D-Machine-Learning) - A resource repository for 3D machine learning.
 - [Awesome creative technology](https://github.com/j0hnm4r5/awesome-creative-technology) - Curated list of Creative Technology groups, companies, studios, collectives and more.
+- [Awesome generative art](https://github.com/camilleroux/awesome-generative-art) - Curated list of generative art resources: platforms, libraries, tutorials, tools and communities.
 
 ## License
 
