@@ -208,6 +208,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 
 ### Online
 
+- [MotifSmith Filet Crochet & Pixel Grid Designer](https://motifsmith.com/filet-crochet-patterns) - Free online grid and pattern generator for filet crochet, bead crochet, and pixel art charts.
 - [Shadertoy](https://www.shadertoy.com/) - Build and share shaders with the world and get inspired.
 - [Shader Park](https://shaderpark.com/) - A JavaScript library for creating interactive procedural 2D and 3D shaders.
 - [GLSL Sandbox](https://glslsandbox.com/) - Online shader editor and gallery.
