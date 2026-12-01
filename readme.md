@@ -230,6 +230,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [Hydra](https://hydra.ojack.xyz/) - Live code-able video synth and coding environment.
 - [editor.textmode.art](https://editor.textmode.art) - Online web editor for textmode.js.
 - [synth.textmode.art](https://synth.textmode.art) - Online live coding environment for textmode.js.
+- [myonlinetools.top Creative Audio & Visual Lab](https://myonlinetools.top/collections/interactive-stem-and-audio-lab/) - Curated browser-local open-source creative coding tools including granular & vocal synths, 3D audio spectrograms, Chladni cymatics, fluid simulations, SVG dither filters, and Bezier tools (zero login).
 
 ### Hardware
 
