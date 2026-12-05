@@ -222,6 +222,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [LiveCodeLab](https://livecodelab.net/) - Run-as-you-type tool for VJs, musicians, teachers, students, kids.
 - [Turtletoy](https://turtletoy.net/) - Minimalistic API and online showcase for generative code. (JavaScript)
 - [ShaderGif](https://shadergif.com/) - Open source home for art made with code (WebGL1/2, JavaScript Canvas & P5.js).
+- [ShaderDrop Free](https://github.com/spleyapp/shaderdrop-free) - Open-source (MIT) 60fps interactive WebGL2 GLSL shaders with live browser uniform customizer for Three.js, React Three Fiber, Godot 4, and Unity.
 - [P5LIVE](https://teddavis.org/p5live/) - p5.js live-coding environment.
 - [NEORT](https://neort.io/popular) - Digital art platform for creative coders (Fragment Shader, JavaScript Canvas).
 - [Shelly](https://shelly.dev/) - Learn programming by issuing instructions to a turtle.
