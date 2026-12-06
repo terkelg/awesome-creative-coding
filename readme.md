@@ -258,6 +258,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [Klak](https://github.com/keijiro/Klak) - A collection of scripts for creative coding with Unity.
 - [basil.js](https://basiljs.ch/) - Scripting (JS) in InDesign for designers and artists in the spirit of Processing.
 - [Konstrukt](https://github.com/MarcelMue/konstrukt) [Cross-platform] - A commandline tool to generate different scalable patterns as SVGs.
+- [jsdelivr-cdn-package-stats-mcp](https://github.com/theluckystrike/jsdelivr-cdn-package-stats-mcp) - Zero-key MCP server for looking up jsDelivr npm package versions, CDN files, and traffic statistics.
 
 ## Learning Resources
 
