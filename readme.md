@@ -473,6 +473,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [ml5.js](https://ml5js.org/) - Friendly machine learning for the web.
 - [Model Zoo](https://modelzoo.co/) - Discover open source deep learning code and pretrained models.
 - [Runway](https://runwayml.com/) - AI-powered tools for video and content creation.
+- [Mint Modeler](https://mint.gg) - AI 3D model generator, ~5,470 free CC0 1.0 GLB 3D assets, remote MCP server, and MIT-licensed Three.js demos & agent skills.
 
 ## Inspiration
 
