@@ -194,7 +194,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [Ammo.js](https://github.com/kripken/ammo.js/) - Direct port of the Bullet physics engine to JavaScript using Emscripten.
 - [Theatre.js](https://github.com/theatre-js/theatre) - Motion design library with visual tools.
 - [textmode.js](https://code.textmode.art) - JavaScript canvas library for real-time ASCII and textmode graphics.
-
+- [paprika3d](https://paprika3d.com) - Headless Chrome MCP server and CLI for coding agents to visually inspect, playtest on a deterministic clock, and profile Three.js and WebGL scenes.
 ### Projection Mapping • VJing
 
 - [MadMapper](https://madmapper.com/) [Mac] - Video mapping projections and Light mapping.
