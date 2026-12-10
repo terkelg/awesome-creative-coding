@@ -213,6 +213,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [GLSL Sandbox](https://glslsandbox.com/) - Online shader editor and gallery.
 - [Shdr Editor](https://shdr.bkcore.com/) - Online shader editor.
 - [CodePen](https://codepen.io/) - Show case of advanced techniques with editable source code.
+- [Modelfy 3D File Converter](https://modelfy.art/3d-tools/file-converter) - Free browser-based 3D model converter supporting 128 format pairs (GLB, glTF, OBJ, STL, FBX, USDZ, 3MF).
 - [Shadershop](https://github.com/cdglabs/Shadershop) - Interface for programming GPU shaders.
 - [Vertexshaderart](https://www.vertexshaderart.com/) - Online shader editor and gallery.
 - [Cyos](https://cyos.babylonjs.com/) - Online shader editor.
