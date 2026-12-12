@@ -473,6 +473,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [ml5.js](https://ml5js.org/) - Friendly machine learning for the web.
 - [Model Zoo](https://modelzoo.co/) - Discover open source deep learning code and pretrained models.
 - [Runway](https://runwayml.com/) - AI-powered tools for video and content creation.
+- [Pelican Benchmark](https://pelicanbenchmark.com/models) - Community gallery of SVG drawings and HTML animations that AI models produce for the same "pelican riding a bicycle" prompt.
 
 ## Inspiration
 
