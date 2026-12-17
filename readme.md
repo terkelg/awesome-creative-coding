@@ -473,6 +473,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [ml5.js](https://ml5js.org/) - Friendly machine learning for the web.
 - [Model Zoo](https://modelzoo.co/) - Discover open source deep learning code and pretrained models.
 - [Runway](https://runwayml.com/) - AI-powered tools for video and content creation.
+- [Magic Hour](https://magichour.ai/) - Browser-based AI video, image, and audio creation and editing platform with a developer API and SDKs.
 
 ## Inspiration
 
