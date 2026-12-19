@@ -1,0 +1,153 @@
+name: Security review
+
+# Every PR, regardless of author or changed path. Never use pull_request_target.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-review-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: Security secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install checksum-pinned upstream gitleaks binary (no license account)
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            --output gitleaks.tar.gz
+          printf '%s  %s\n' 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb gitleaks.tar.gz | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+          printf '[extend]\nuseDefault = true\n' > trusted-gitleaks.toml
+      - name: Scan every PR commit with trusted default rules
+        working-directory: ${{ runner.temp }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+        run: |
+          test -n "$BASE_SHA" && test -n "$HEAD_SHA"
+          ./gitleaks git "$GITHUB_WORKSPACE" --redact --no-banner \
+            --config trusted-gitleaks.toml --gitleaks-ignore-path /dev/null \
+            --ignore-gitleaks-allow --log-opts="$BASE_SHA..$HEAD_SHA"
+
+  dependencies:
+    name: Security dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout base tree (data only)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          path: base-tree
+          persist-credentials: false
+      - name: Checkout head tree (data only)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+          path: head-tree
+          persist-credentials: false
+      - name: Compare OSV findings under trusted policy (no builds, no installs)
+        shell: python
+        run: |
+          #!/usr/bin/env python3
+          """Fail-closed OSV differential gate. Never install or execute project dependencies."""
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import tempfile
+          import urllib.request
+
+          URL = 'https://github.com/google/osv-scanner/releases/download/v2.8.0/osv-scanner_linux_amd64'
+          SHA256 = '8ef2f8645e489d8801cfa658c6e7baca2a51e8972170a09e80bedd4ccb768494'
+
+
+          def findings(data):
+              if not isinstance(data, dict) or not isinstance(data.get('results'), list):
+                  raise ValueError('OSV produced missing/invalid results; refusing to pass')
+              found = set()
+              for source in data['results']:
+                  # Keep locations: moving an already vulnerable dependency to a new
+                  # manifest is still an introduction and must not disappear in the diff.
+                  path = source['source']['path']
+                  parts = Path(path).parts
+                  for marker in ('base-tree', 'head-tree'):
+                      if marker in parts:
+                          path = '/'.join(parts[parts.index(marker) + 1:])
+                          break
+                  for entry in source.get('packages', []):
+                      package = entry['package']
+                      for vuln in entry.get('vulnerabilities', []):
+                          found.add((path, package['ecosystem'], package['name'], package.get('version', ''), vuln['id']))
+              return found
+
+
+          def scan(binary, tree, output, config):
+              cmd = [str(binary), 'scan', 'source', '--recursive', '--no-ignore',
+                     '--no-resolve', '--no-call-analysis=all', '--allow-no-lockfiles',
+                     '--all-vulns', '--config', str(config), '--format', 'json',
+                     '--output-file', str(output), str(tree)]
+              result = subprocess.run(cmd, timeout=900)
+              if result.returncode not in (0, 1):
+                  raise RuntimeError(f'OSV failed with exit {result.returncode}')
+              data = json.loads(output.read_text())
+              value = findings(data)
+              if result.returncode == 1 and not value:
+                  raise RuntimeError('OSV returned failure without findings; refusing to pass')
+              return value
+
+
+          def main():
+              workspace = Path(os.environ['GITHUB_WORKSPACE'])
+              temp = Path(os.environ['RUNNER_TEMP'])
+              with tempfile.TemporaryDirectory(prefix='security-osv-', dir=temp) as directory:
+                  runtime = Path(directory)
+                  binary = runtime/'osv-scanner'
+                  with urllib.request.urlopen(URL, timeout=120) as response:
+                      binary.write_bytes(response.read())
+                  if hashlib.sha256(binary.read_bytes()).hexdigest() != SHA256:
+                      raise RuntimeError('OSV binary checksum mismatch')
+                  binary.chmod(0o700)
+                  # An explicit empty trusted config overrides all repository ignores.
+                  config = runtime/'trusted-osv.toml'
+                  config.write_text('')
+                  old = scan(binary, workspace/'base-tree', runtime/'base.json', config)
+                  new = scan(binary, workspace/'head-tree', runtime/'head.json', config)
+                  added = sorted(new - old)
+                  print(json.dumps({'existing_findings': len(old), 'head_findings': len(new), 'introduced': added}, indent=2))
+                  if added:
+                      raise SystemExit(1)
+
+
+          if __name__ == '__main__':
+              main()
+
+  security-review:
+    name: security-review
+    if: always()
+    needs: [secrets, dependencies]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fail closed unless every required scanner succeeds
+        env:
+          SECRETS_RESULT: ${{ needs.secrets.result }}
+          DEPENDENCIES_RESULT: ${{ needs.dependencies.result }}
+        run: |
+          test "$SECRETS_RESULT" = success
+          test "$DEPENDENCIES_RESULT" = success
