@@ -112,6 +112,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [3D Computer Graphics Programming](https://pikuma.com/courses/learn-3d-computer-graphics-programming) - Learn all the theory and the math behind 3D graphics while creating a software renderer from scratch using the C programming language.
 
 ## Tools
+- [Sculta Studio](https://sculta.org/) - Browser-based parametric 3D CAD workbench powered by a pure-Rust WebAssembly engine with live 3D viewport and local STL/STEP/3MF/GLB exports.
 
 ### Frameworks • Libraries • Ecosystems
 
