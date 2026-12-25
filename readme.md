@@ -473,6 +473,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [ml5.js](https://ml5js.org/) - Friendly machine learning for the web.
 - [Model Zoo](https://modelzoo.co/) - Discover open source deep learning code and pretrained models.
 - [Runway](https://runwayml.com/) - AI-powered tools for video and content creation.
+- [First Weights](https://nazeeh111.github.io/First-Weights/) - Browser lab that trains a tiny transformer with WebGPU and lets you rewind to the first disagreement between two runs.
 
 ## Inspiration
 
