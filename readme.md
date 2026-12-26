@@ -230,6 +230,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [Hydra](https://hydra.ojack.xyz/) - Live code-able video synth and coding environment.
 - [editor.textmode.art](https://editor.textmode.art) - Online web editor for textmode.js.
 - [synth.textmode.art](https://synth.textmode.art) - Online live coding environment for textmode.js.
+- [Chroma Pocket](https://haidood.github.io/chroma-release/pocket/) - Zero-login browser 8-track Web Audio synthesizer, drum machine, and chord groovebox with 96 presets and multi-track MIDI export.
 
 ### Hardware
 
