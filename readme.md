@@ -343,6 +343,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 
 - [HTML Canvas Deep Dive](https://joshondesign.com/p/books/canvasdeepdive/toc.html) - Profound introduction to the canvas API.
 - [31 days of Canvas tutorials](http://creativejs.com/2011/08/31-days-of-canvas-tutorials/) - Collection of canvas tutorials by Seb Lee-Delisle.
+- [Simulating Laminated Safety Glass & Porcelain Fracture Physics in Vanilla Canvas](https://dev.to/hl_93140715eed7c83a782f/simulating-laminated-auto-safety-glass-vs-glazed-porcelain-fracture-physics-zero-asset-web-audio-4gij) - Hands-on walkthrough of procedural concentric fracture rings, damped floor-piling shards, and zero-asset Web Audio SFX with a 14 KB MIT demo.
 
 #### Hardware
 
