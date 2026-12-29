@@ -457,6 +457,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [Shepherding random numbers](https://inconvergent.net/2016/shepherding-random-numbers/) - Tiny guide to shepherding random numbers.
 - [Shepherding random grids](https://inconvergent.net/2016/shepherding-random-grids/) - Tiny guide to shepherding random grids.
 - [Shepherding random growth](https://inconvergent.net/2016/shepherding-random-growth/) - Tiny guide to shepherding random growth.
+- [Moving Math](https://moving-math.pjstack.dev/) - Ten pieces of math you can play with, computed live in your browser: Fourier series writing your name, double pendulums, the Hopf fibration, and Julia sets.
 
 ## Machine Learning • Computer Vision • AI
 
