@@ -194,6 +194,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [Ammo.js](https://github.com/kripken/ammo.js/) - Direct port of the Bullet physics engine to JavaScript using Emscripten.
 - [Theatre.js](https://github.com/theatre-js/theatre) - Motion design library with visual tools.
 - [textmode.js](https://code.textmode.art) - JavaScript canvas library for real-time ASCII and textmode graphics.
+- [FluxFX](https://github.com/votax-dev/fluxfx) - Declarative WebGL2 shader and interactive DOM physics library (`data-fx` HTML attributes, `2.38 KB` gzipped lazy loader, MIT).
 
 ### Projection Mapping • VJing
 
