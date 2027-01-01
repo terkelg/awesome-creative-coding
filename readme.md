@@ -230,6 +230,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [Hydra](https://hydra.ojack.xyz/) - Live code-able video synth and coding environment.
 - [editor.textmode.art](https://editor.textmode.art) - Online web editor for textmode.js.
 - [synth.textmode.art](https://synth.textmode.art) - Online live coding environment for textmode.js.
+- [Duomika](https://duomika.com) - Ad-free interactive HTML5 playground and instant single-file web-toy lab with 660+ creative-coding games, physics simulators, and Remote MCP publishing.
 
 ### Hardware
 
