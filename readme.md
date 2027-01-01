@@ -473,6 +473,7 @@ _Please read the [contribution guidelines](contributing.md) before contributing.
 - [ml5.js](https://ml5js.org/) - Friendly machine learning for the web.
 - [Model Zoo](https://modelzoo.co/) - Discover open source deep learning code and pretrained models.
 - [Runway](https://runwayml.com/) - AI-powered tools for video and content creation.
+- [LightCanvas AI](https://lightcanvasai.com/en/free-transparent-png-generator/) - Generate AI images for free without signing up and export transparent PNGs without a watermark.
 
 ## Inspiration
 
